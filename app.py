@@ -176,8 +176,7 @@ def create_proposal_dynamodb(cpf, documentos_lote, operador_id, transaction_id):
     Cria uma nova proposta no DynamoDB via Lambda.
     
     NOTA: Em produção, esta função chama uma Lambda via API Gateway que
-    aciona o Step Functions para orquestrar o pipeline de processamento
-    (Bedrock Data Automation + Amazon Nova).
+    aciona o pipeline de processamento (Bedrock Data Automation + Amazon Nova).
     
     Permissões IAM necessárias: Nenhuma (chamada HTTP via API Gateway)
     """
@@ -277,7 +276,7 @@ def tab_criar_proposta():
     
     st.markdown("---")
     st.subheader("Upload de Documentos")
-    st.info("Os arquivos serão compactados em um ZIP e enviados diretamente para o S3 via Pre-signed URL (bypass de payload no contêiner)")
+    st.info("Os arquivos serão compactados em um ZIP e enviados diretamente para o S3 via Pre-signed URL")
     
     uploaded_files = st.file_uploader(
         "Selecione os documentos (PDF)",
@@ -316,7 +315,7 @@ def tab_criar_proposta():
                     result = generate_presigned_url(cpf_input, zip_filename)
                     
                     if result:
-                        transaction_id = result["transaction_id"]
+                        transaction_id = result.get("loan_id")
                         
                         # Cria a lista de documentos dentro do ZIP
                         documentos_lote = []
@@ -341,57 +340,25 @@ def tab_criar_proposta():
                 # Exibe as informações do upload
                 st.success(f"Arquivo ZIP '{zip_filename}' gerado com {len(uploaded_files)} documentos!")
                 st.info(f"Transaction ID: {transaction_id}")
-                st.info("O arquivo ZIP será enviado diretamente para o S3 via JavaScript (bypass de payload)")
+                st.info("O arquivo ZIP será enviado para o S3 via Python")
                 st.info(f"Estrutura no S3: raw/{transaction_id}/{zip_filename}")
                 
-                # Armazena no session_state para uso no JavaScript
-                st.session_state.upload_urls = upload_urls
-                st.session_state.uploaded_files = uploaded_files
-                st.session_state.cpf_input = cpf_input
-                st.session_state.operador_id = operador_id
-                st.session_state.zip_buffer = zip_buffer.getvalue()
-                st.session_state.zip_filename = zip_filename
-                
-                # Componente JavaScript para upload direto do ZIP
-                st.markdown(f"""
-                <div id="upload-status"></div>
-                <script>
-                const uploadUrl = """ + json.dumps(upload_urls[0]["upload_url"]) + """;
-                const zipData = """ + json.dumps(zip_buffer.getvalue().hex()) + """;
-                const zipFilename = """ + json.dumps(zip_filename) + """;
-                
-                async function uploadZip() {{
-                    const statusDiv = document.getElementById('upload-status');
-                    
-                    try {{
-                        // Converte hex string para bytes
-                        const zipBytes = new Uint8Array(zipData.match(/.{{1,2}}/g).map(byte => parseInt(byte, 16)));
-                        const zipBlob = new Blob([zipBytes], {{ type: 'application/zip' }});
+                # Upload do ZIP via Python
+                with st.spinner("Enviando ZIP para o S3..."):
+                    try:
+                        response = requests.put(
+                            upload_urls[0]["upload_url"],
+                            data=zip_buffer.getvalue(),
+                            headers={'Content-Type': 'application/zip'},
+                            timeout=60
+                        )
                         
-                        statusDiv.innerHTML = '<p style="color: #FF9900;">Enviando ZIP para o S3...</p>';
-                        
-                        const response = await fetch(uploadUrl, {{
-                            method: 'PUT',
-                            body: zipBlob,
-                            headers: {{
-                                'Content-Type': 'application/zip'
-                            }}
-                        }});
-                        
-                        if (response.ok) {{
-                            statusDiv.innerHTML = '<p style="color: #00FF00;">ZIP enviado com sucesso para o S3!</p>';
-                        }} else {{
-                            statusDiv.innerHTML = '<p style="color: #FF0000;">Erro ao enviar ZIP para o S3. Status: ' + response.status + '</p>';
-                        }}
-                    }} catch (error) {{
-                        statusDiv.innerHTML = '<p style="color: #FF0000;">Erro no upload: ' + error.message + '</p>';
-                    }}
-                }}
-                
-                // Chama a função automaticamente
-                uploadZip();
-                </script>
-                """, unsafe_allow_html=True)
+                        if response.status_code == 200:
+                            st.success("ZIP enviado com sucesso para o S3!")
+                        else:
+                            st.error(f"Erro ao enviar ZIP para o S3. Status: {response.status_code}")
+                    except Exception as e:
+                        st.error(f"Erro no upload: {str(e)}")
                 
                 # Cria a proposta no DynamoDB após gerar as URLs
                 proposal = create_proposal_dynamodb(cpf_input, documentos_lote, operador_id, transaction_id)
@@ -400,7 +367,7 @@ def tab_criar_proposta():
                 st.subheader("Resumo da Proposta")
                 st.json(proposal)
                 
-                st.info("O pipeline AWS (Step Functions + Bedrock) iniciará o processamento automaticamente e extrairá os arquivos do ZIP.")
+                st.info("O pipeline AWS (EventBridge + Bedrock) iniciará o processamento automaticamente e extrairá os arquivos do ZIP.")
     
     with col_clear:
         if st.button("Limpar", use_container_width=True):
@@ -927,7 +894,7 @@ def main():
     st.markdown("""
     <div style='text-align: center; padding: 20px; color: #545B64;'>
         <p>CrediFácil - Powered by AWS AI Services</p>
-        <p>Amazon Bedrock Data Automation • Amazon Nova • Step Functions • DynamoDB • S3</p>
+        <p>Amazon Bedrock Data Automation • Amazon Nova • EventBridge • DynamoDB • S3</p>
     </div>
     """, unsafe_allow_html=True)
 

@@ -18,7 +18,7 @@ A solução adota uma abordagem de **Microsserviços Serverless, PaaS e Orientad
 
 1. **Front-End (Este Repositório):** Aplicação em **Python + Streamlit** empacotada em contêiner Docker e hospedada de forma totalmente gerenciada e serverless no **AWS App Runner** dentro da VPC corporativa.
 2. **API Gateway:** Endpoint REST que recebe requisições do Front-End, valida API Key e aciona Lambda para gerar Pre-signed URLs.
-3. **Back-End (Pipeline AWS):** Orquestração via **AWS Step Functions** que aciona o **Amazon Bedrock Data Automation (BDA)** e o modelo **Amazon Nova** para classificação de documentos e extração de texto.
+3. **Back-End (Pipeline AWS):** Orquestração via **AWS EventBridge** que aciona o **Amazon Bedrock Data Automation (BDA)** e o modelo **Amazon Nova** para classificação de documentos e extração de texto.
 4. **Persistência e Entrega:** Os metadados e payloads extraídos são salvos em tabelas do **Amazon DynamoDB** e os JSONs estruturados finais residem em um bucket do **Amazon S3 de Objetos Tratados**.
 
 ---
@@ -48,7 +48,7 @@ A interface do operador é dividida estritamente em **4 Abas lógicas** dentro d
 
 | Ação no Front (App Runner) | Destino Inicial do Arquivo | Passa pela IA (Bedrock/Nova)? | Quem atualiza o Banco (DynamoDB)? | Mecanismo de Segurança |
 | :--- | :--- | :--- | :--- | :--- |
-| **Criar Proposta** | S3 (raw/{loan_id}/{zip}) | **Sim** (Esteira completa) | Lambda final do Step Functions | **API Key + Pre-signed URL** |
+| **Criar Proposta** | S3 (raw/{loan_id}/{zip}) | **Sim** (Esteira completa) | Lambda final do pipeline | **API Key + Pre-signed URL** |
 | **Adicionar Doc (Update)** | S3 (raw/{loan_id}/{zip}) | **Sim** (Apenas o doc novo) | Lambda final (fazendo *merge*) | **API Key + Pre-signed URL** |
 | **Deletar Doc (Parcial)** | S3 Tratado / DB | **Não** (Operação direta) | Placeholder (via API Gateway) | **API Key** |
 | **Deletar Proposta (Total)**| S3 Tratado / DB | **Não** (Operação direta) | Placeholder (via API Gateway) | **API Key** |

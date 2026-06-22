@@ -49,7 +49,7 @@ Esses são serviços recomendados para desenvolver a solução.
 | Classificação e extração de documentos | Amazon Bedrock Data Automation |
 | Estruturação confiável de dados (JSON) | Amazon Nova (Bedrock) tool calling |
 | Armazenamento de documentos e resultados | Amazon S3 |
-| Automação do fluxo | AWS Lambda, AWS Step Functions e Amazon EventBridge |
+| Automação do fluxo | AWS Lambda e Amazon EventBridge |
 | Permissões e segurança | IAM |
 
 ## 5. Entregáveis

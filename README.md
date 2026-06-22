@@ -13,7 +13,7 @@ Reduzir o tempo operacional de 4 horas para menos de 3 minutos por proposta, man
 ## 🏗️ Arquitetura
 
 - **Front-End:** Python + Streamlit (este repositório)
-- **Back-End:** AWS Step Functions + Amazon Bedrock Data Automation + Amazon Nova
+- **Back-End:** AWS EventBridge + Amazon Bedrock Data Automation + Amazon Nova
 - **Persistência:** Amazon DynamoDB + Amazon S3
 - **Hospedagem:** AWS App Runner (Serverless)
 
@@ -153,7 +153,6 @@ Para desenvolvimento local, utilize o arquivo `data/mock_clients.json` que cont�
 Para produção, o App Runner Instance Role precisa de:
 - `s3:PutObject` - Para gerar Pre-signed URLs
 - `s3:DeleteObject` - Para remoção de arquivos
-- `states:StartExecution` - Para acionar Step Functions
 - `dynamodb:UpdateItem` - Para atualizar registros
 - `dynamodb:GetItem` - Para consultar registros
 
@@ -178,4 +177,4 @@ Para dúvidas ou problemas, consulte o arquivo `doc/context.md` para diretrizes 
 ---
 
 **Powered by AWS AI Services**  
-Amazon Bedrock Data Automation • Amazon Nova • Step Functions • DynamoDB • S3
+Amazon Bedrock Data Automation • Amazon Nova • EventBridge • DynamoDB • S3
