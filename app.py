@@ -297,7 +297,7 @@ def tab_criar_proposta():
     col_submit, col_clear = st.columns([1, 1])
     
     with col_submit:
-        if st.button("Iniciar Processamento", type="primary", use_container_width=True):
+        if st.button("Iniciar Processamento", type="primary", width='stretch'):
             if not cpf_input or len(cpf_input) != 11:
                 st.error("Por favor, insira um CPF válido com 11 dígitos.")
             elif not uploaded_files:
@@ -374,7 +374,7 @@ def tab_criar_proposta():
                 st.info("O pipeline AWS (EventBridge + Bedrock) iniciará o processamento automaticamente e extrairá os arquivos do ZIP.")
     
     with col_clear:
-        if st.button("Limpar", use_container_width=True):
+        if st.button("Limpar", width='stretch'):
             st.session_state.form_key += 1
             st.session_state.upload_urls = None
             st.rerun()
@@ -446,7 +446,7 @@ def tab_consultar_proposta():
         for d in filtered_data
     ])
     
-    st.dataframe(df_summary, use_container_width=True, hide_index=True)
+    st.dataframe(df_summary, width='stretch', hide_index=True)
     
     # Detalhes expandidos
     st.markdown("---")
@@ -478,7 +478,7 @@ def tab_consultar_proposta():
             st.subheader("Documentos do Lote")
             docs_df = pd.DataFrame(proposal.get("documentos_lote", []))
             if not docs_df.empty:
-                st.dataframe(docs_df, use_container_width=True, hide_index=True)
+                st.dataframe(docs_df, width='stretch', hide_index=True)
             
             st.subheader("Dados Extraídos (OCR)")
             
@@ -685,7 +685,7 @@ def tab_metricas():
             font=dict(color="#F2F3F3"),
             showlegend=True
         )
-        st.plotly_chart(fig_status, use_container_width=True)
+        st.plotly_chart(fig_status, width='stretch')
     
     with col2:
         st.subheader("Limite de Crédito por Proposta")
@@ -718,7 +718,7 @@ def tab_metricas():
             xaxis=dict(showgrid=False),
             yaxis=dict(gridcolor="#545B64")
         )
-        st.plotly_chart(fig_credit, use_container_width=True)
+        st.plotly_chart(fig_credit, width='stretch')
     
     st.markdown("---")
     
@@ -749,7 +749,7 @@ def tab_metricas():
         yaxis=dict(gridcolor="#545B64")
     )
     fig_timeline.update_traces(line=dict(color="#FF9900", width=3))
-    st.plotly_chart(fig_timeline, use_container_width=True)
+    st.plotly_chart(fig_timeline, width='stretch')
     
     st.markdown("---")
     
@@ -786,7 +786,7 @@ def tab_metricas():
         xaxis=dict(gridcolor="#545B64"),
         yaxis=dict(gridcolor="#545B64")
     )
-    st.plotly_chart(fig_operator, use_container_width=True)
+    st.plotly_chart(fig_operator, width='stretch')
     
     # Score médio
     st.markdown("---")
@@ -821,7 +821,7 @@ def tab_metricas():
             paper_bgcolor="#1A2633",
             font=dict(color="#F2F3F3")
         )
-        st.plotly_chart(fig_score, use_container_width=True)
+        st.plotly_chart(fig_score, width='stretch')
     
     with col2:
         st.subheader("Anomalias Identificadas")
@@ -844,7 +844,7 @@ def tab_metricas():
             paper_bgcolor="#1A2633",
             font=dict(color="#F2F3F3")
         )
-        st.plotly_chart(fig_anomalias, use_container_width=True)
+        st.plotly_chart(fig_anomalias, width='stretch')
 
 
 # =============================================================================
