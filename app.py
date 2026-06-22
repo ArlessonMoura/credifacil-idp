@@ -253,6 +253,10 @@ def tab_criar_proposta():
     """Aba 1: Criar Proposta - Ingestão inicial de documentos."""
     st.header("Criar Nova Proposta")
     
+    # Inicializa contador para forçar recriação de widgets
+    if "form_key" not in st.session_state:
+        st.session_state.form_key = 0
+    
     col1, col2 = st.columns([2, 1])
     
     with col1:
@@ -260,7 +264,7 @@ def tab_criar_proposta():
             "CPF do Proponente",
             placeholder="Digite apenas os números (ex: 12345678900)",
             max_chars=11,
-            key="cpf_input"
+            key=f"cpf_input_{st.session_state.form_key}"
         )
         
         if cpf_input and not cpf_input.isdigit():
@@ -271,7 +275,7 @@ def tab_criar_proposta():
         operador_id = st.text_input(
             "ID do Operador",
             value="#USR-0000",
-            key="operador_id"
+            key=f"operador_id_{st.session_state.form_key}"
         )
     
     st.markdown("---")
@@ -282,7 +286,7 @@ def tab_criar_proposta():
         "Selecione os documentos (PDF)",
         type=['pdf'],
         accept_multiple_files=True,
-        key="pdf_uploader"
+        key=f"pdf_uploader_{st.session_state.form_key}"
     )
     
     if uploaded_files:
@@ -371,8 +375,7 @@ def tab_criar_proposta():
     
     with col_clear:
         if st.button("Limpar", use_container_width=True):
-            st.session_state.cpf_input = ""
-            st.session_state.pdf_uploader = None
+            st.session_state.form_key += 1
             st.session_state.upload_urls = None
             st.rerun()
 
