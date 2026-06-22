@@ -1,0 +1,14 @@
+version: 1.0
+runtime: python 3.11
+build:
+  commands:
+    build:
+      - pip install -r requirements.txt
+run:
+  runtime-version: 3.11
+  command: streamlit run app.py --server.port=8080 --server.address=0.0.0.0
+  env:
+    - name: API_GATEWAY_URL
+      value: "https://7c20f195o3.execute-api.us-east-1.amazonaws.com/dev/upload"
+    - name: API_GATEWAY_API_KEY
+      value: "ylMAkqX0lY4904e6p7QIU6mWowk80dEB5fzc69dQ"

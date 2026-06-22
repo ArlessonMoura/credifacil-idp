@@ -1,0 +1,5563 @@
+[
+  {
+    "transaction_id": "tx-1001",
+    "cpf_proponente": "12345678900",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-01T09:15:00",
+    "operador_responsavel": "#USR-9852",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "LUIZ HENRIQUE SILVA",
+          "cpf": "12345678900",
+          "rg": "MG-12.345.678",
+          "orgao_emissor": "SSP/MG",
+          "data_nascimento": "23/11/1988"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "LUIZ HENRIQUE SILVA",
+          "cpf": "12345678900",
+          "valor_liquido": 8500.0,
+          "renda_bruta_calculada": 9800.0
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-0001",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua das Laranjeiras, 150",
+            "area_privativa": "85 m²",
+            "vagas_garagem": "2",
+            "area_comum": "20 m²",
+            "tamanho_terreno": "250 m²",
+            "area_construida": "110 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "LUIZ HENRIQUE SILVA",
+                "cpf": "12345678900",
+                "rg": "MG-12.345.678"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "LUIZ HENRIQUE SILVA",
+          "cpf": "12345678900",
+          "endereco": {
+            "logradouro": "Rua das Laranjeiras",
+            "numero": "150",
+            "apartamento": "301",
+            "cep": "30140-000"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "LUIZ HENRIQUE SILVA",
+          "movimentacao": {
+            "entradas_mensais": 8500.0,
+            "saidas_mensais": 4200.0
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 820
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Proponente.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_01.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_02.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula_Imovel.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante_Residencia.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 300600.0
+  },
+  {
+    "transaction_id": "tx-1002",
+    "cpf_proponente": "23456789011",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-02T10:00:00",
+    "operador_responsavel": "#USR-1120",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "MARCIA FERNANDES",
+          "cpf": "23456789011",
+          "rg": "SP-98.765.432",
+          "orgao_emissor": "Detran/SP",
+          "data_nascimento": "14/04/1990"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "MARCIA FERNANDES",
+          "cpf": "23456789011",
+          "valor_liquido": 0.0,
+          "renda_bruta_calculada": 0.0
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "",
+          "descricao_imovel": {},
+          "ultimo_registro": {
+            "donos_imovel": []
+          },
+          "analise_risco": {
+            "possui_financiamento": null,
+            "possui_usufruto": null
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 410
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Marcia.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Marcia.pdf",
+        "tipo": "comprovante_renda",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Matricula_Marcia.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 73800.0
+  },
+  {
+    "transaction_id": "tx-1003",
+    "cpf_proponente": "34567890122",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-03T08:40:00",
+    "operador_responsavel": "#USR-7711",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "CARLOS EDUARDO MENDES",
+          "cpf": "34567890122",
+          "rg": "RJ-23.456.789",
+          "orgao_emissor": "PCERJ",
+          "data_nascimento": "05/09/1983"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "CARLOS EDUARDO MENDES",
+          "cpf": "34567890122",
+          "valor_liquido": 9200.0,
+          "renda_bruta_calculada": 10600.0
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-0014",
+          "descricao_imovel": {
+            "tipo_imovel": "Comercial",
+            "endereco": "Av. Paulista, 1000",
+            "area_privativa": "180 m²",
+            "vagas_garagem": "6",
+            "area_comum": "50 m²",
+            "tamanho_terreno": "600 m²",
+            "area_construida": "240 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "CARLOS EDUARDO MENDES",
+                "cpf": "34567890122",
+                "rg": "RJ-23.456.789"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 765
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Carlos.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Carlos.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Extrato_Carlos.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula_Carlos.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 303300.0
+  },
+  {
+    "transaction_id": "tx-1004",
+    "cpf_proponente": "45678901233",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-06-04T13:25:00",
+    "operador_responsavel": "#USR-4002",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "ANA BEATRIZ COSTA",
+          "cpf": "45678901233",
+          "rg": "BA-77.123.456",
+          "orgao_emissor": "SESP/BA",
+          "data_nascimento": "18/02/1995"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "ANA BEATRIZ COSTA",
+          "cpf": "45678901233",
+          "valor_liquido": 0.0,
+          "renda_bruta_calculada": 0.0
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 330
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Ana.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Ana.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Extrato_Ana.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 59400.0
+  },
+  {
+    "transaction_id": "tx-1005",
+    "cpf_proponente": "56789012344",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-05T11:10:00",
+    "operador_responsavel": "#USR-2048",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "PEDRO HENRIQUE LIMA",
+          "cpf": "56789012344",
+          "rg": "PE-43.210.987",
+          "orgao_emissor": "Detran/PE",
+          "data_nascimento": "30/07/1992"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "PEDRO HENRIQUE LIMA",
+          "cpf": "56789012344",
+          "valor_liquido": 7100.0,
+          "renda_bruta_calculada": 8100.0
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-0050",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua do Porto, 88",
+            "area_privativa": "72 m²",
+            "vagas_garagem": "1",
+            "area_comum": "15 m²",
+            "tamanho_terreno": "180 m²",
+            "area_construida": "95 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "PEDRO HENRIQUE LIMA",
+                "cpf": "56789012344",
+                "rg": "PE-43.210.987"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 788
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Pedro.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Pedro.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula_Pedro.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 269640.0
+  },
+  {
+    "transaction_id": "tx-1006",
+    "cpf_proponente": "67890123455",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-06T09:55:00",
+    "operador_responsavel": "#USR-3291",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "FABIANA ALMEIDA",
+          "cpf": "67890123455",
+          "rg": "GO-11.234.567",
+          "orgao_emissor": "SSP/GO",
+          "data_nascimento": "20/10/1991"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "FABIANA ALMEIDA",
+          "cpf": "67890123455",
+          "valor_liquido": 6300.0,
+          "renda_bruta_calculada": 7200.0
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "FABIANA ALMEIDA",
+          "cpf": "67890123455",
+          "endereco": {
+            "logradouro": "Rua do Bosque",
+            "numero": "220",
+            "apartamento": "12",
+            "cep": "74300-000"
+          },
+          "bate_com_matricula": false
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 692
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Fabiana.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Fabiana.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Residencia_Fabiana.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 237960.0
+  },
+  {
+    "transaction_id": "tx-1007",
+    "cpf_proponente": "78901234566",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-07T14:30:00",
+    "operador_responsavel": "#USR-5512",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "RAFAEL SOUZA",
+          "cpf": "78901234566",
+          "rg": "RS-66.789.012",
+          "orgao_emissor": "Detran/RS",
+          "data_nascimento": "11/01/1987"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "RAFAEL SOUZA",
+          "cpf": "78901234566",
+          "valor_liquido": 0.0,
+          "renda_bruta_calculada": 0.0
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 476
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Rafael.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Rafael.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Extrato_Rafael.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 85680.0
+  },
+  {
+    "transaction_id": "tx-1008",
+    "cpf_proponente": "89012345677",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-08T16:00:00",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "JULIANA MARTINS",
+          "cpf": "89012345677",
+          "rg": "SC-55.432.198",
+          "orgao_emissor": "Detran/SC",
+          "data_nascimento": "27/06/1993"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "JULIANA MARTINS",
+          "cpf": "89012345677",
+          "valor_liquido": 7800.0,
+          "renda_bruta_calculada": 8900.0
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-0081",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Rua do Lago, 500",
+            "area_privativa": "0 m²",
+            "vagas_garagem": "0",
+            "area_comum": "60 m²",
+            "tamanho_terreno": "400 m²",
+            "area_construida": "0 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "JULIANA MARTINS",
+                "cpf": "89012345677",
+                "rg": "SC-55.432.198"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 809
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Juliana.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Juliana.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula_Juliana.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 286020.0
+  },
+  {
+    "transaction_id": "tx-1009",
+    "cpf_proponente": "90123456788",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-09T18:45:00",
+    "operador_responsavel": "#USR-7200",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "BRUNO SALGADO",
+          "cpf": "90123456788",
+          "rg": "ES-34.567.890",
+          "orgao_emissor": "Detran/ES",
+          "data_nascimento": "02/12/1989"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "BRUNO SALGADO",
+          "cpf": "90123456788",
+          "valor_liquido": 6600.0,
+          "renda_bruta_calculada": 7600.0
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "BRUNO SALGADO",
+          "cpf": "90123456788",
+          "endereco": {
+            "logradouro": "Rua da Praia",
+            "numero": "45",
+            "apartamento": "110",
+            "cep": "29000-000"
+          },
+          "bate_com_matricula": true
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 741
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Bruno.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Bruno.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Residencia_Bruno.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 252180.0
+  },
+  {
+    "transaction_id": "tx-1010",
+    "cpf_proponente": "01234567899",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-10T07:20:00",
+    "operador_responsavel": "#USR-8050",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "LARISSA DIAS",
+          "cpf": "01234567899",
+          "rg": "DF-88.765.432",
+          "orgao_emissor": "SSP/DF",
+          "data_nascimento": "16/03/1994"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "LARISSA DIAS",
+          "cpf": "01234567899",
+          "valor_liquido": 5900.0,
+          "renda_bruta_calculada": 6800.0
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-0100",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Quadra 12, Lote 9",
+            "area_privativa": "92 m²",
+            "vagas_garagem": "2",
+            "area_comum": "18 m²",
+            "tamanho_terreno": "220 m²",
+            "area_construida": "110 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "LARISSA DIAS",
+                "cpf": "01234567899",
+                "rg": "DF-88.765.432"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 801
+    },
+    "documentos_lote": [
+      {
+        "nome": "CNH_Larissa.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Holerite_Larissa.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula_Larissa.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 250380.0
+  },
+  {
+    "transaction_id": "tx-0011",
+    "cpf_proponente": "94460583455",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-06-17T21:13:11",
+    "operador_responsavel": "#USR-7200",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "MARIA SILVA",
+          "cpf": "94460583455",
+          "rg": "MS-33.787.895",
+          "orgao_emissor": "SSP/DF/PE",
+          "data_nascimento": "24/11/1971"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "MARIA SILVA",
+          "cpf": "94460583455",
+          "valor_liquido": 4520.48,
+          "renda_bruta_calculada": 12472.68
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-235",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Rua do Comércio, 158",
+            "area_privativa": "283 m²",
+            "vagas_garagem": "2",
+            "area_comum": "23 m²",
+            "tamanho_terreno": "518 m²",
+            "area_construida": "335 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "MARIA SILVA",
+                "cpf": "94460583455",
+                "rg": "MS-33.787.895"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "MARIA SILVA",
+          "cpf": "94460583455",
+          "endereco": {
+            "logradouro": "Rua da Candelária",
+            "numero": "254",
+            "apartamento": "3D",
+            "cep": "66427-450"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "MARIA SILVA",
+          "movimentacao": {
+            "entradas_mensais": 13117.66,
+            "saidas_mensais": 3428.77
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 396
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_MARIA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_MARIA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_MARIA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Residencia_MARIA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_MARIA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Documento Identidade_MARIA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 154984.72
+  },
+  {
+    "transaction_id": "tx-0012",
+    "cpf_proponente": "79945296846",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-05-11T21:13:11",
+    "operador_responsavel": "#USR-4002",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "JOAO SANTOS",
+          "cpf": "79945296846",
+          "rg": "PE-51.471.338",
+          "orgao_emissor": "SSP/MG",
+          "data_nascimento": "13/7/1962"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "JOAO SANTOS",
+          "cpf": "79945296846",
+          "valor_liquido": 3012.67,
+          "renda_bruta_calculada": 4214.44
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-513",
+          "descricao_imovel": {
+            "tipo_imovel": "Casa Térrea",
+            "endereco": "Alameda Santos, 515",
+            "area_privativa": "207 m²",
+            "vagas_garagem": "1",
+            "area_comum": "97 m²",
+            "tamanho_terreno": "672 m²",
+            "area_construida": "109 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "JOAO SANTOS",
+                "cpf": "79945296846",
+                "rg": "PE-51.471.338"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "JOAO SANTOS",
+          "cpf": "79945296846",
+          "endereco": {
+            "logradouro": "Av. Ipiranga",
+            "numero": "356",
+            "apartamento": "7B",
+            "cep": "46700-276"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "JOAO SANTOS",
+          "movimentacao": {
+            "entradas_mensais": 5784.4,
+            "saidas_mensais": 3285.04
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 481
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_JOAO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_JOAO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_JOAO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Residencia_JOAO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 176892.31
+  },
+  {
+    "transaction_id": "tx-0013",
+    "cpf_proponente": "11319376788",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-11T21:13:11",
+    "operador_responsavel": "#USR-1120",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "ANA OLIVEIRA",
+          "cpf": "11319376788",
+          "rg": "SP-98.940.553",
+          "orgao_emissor": "SESP/CE",
+          "data_nascimento": "4/2/1997"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "ANA OLIVEIRA",
+          "cpf": "11319376788",
+          "valor_liquido": 2537.43,
+          "renda_bruta_calculada": 4651.07
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-872",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Rural",
+            "endereco": "Rua Haddock Lobo, 232",
+            "area_privativa": "200 m²",
+            "vagas_garagem": "2",
+            "area_comum": "35 m²",
+            "tamanho_terreno": "574 m²",
+            "area_construida": "109 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "ANA OLIVEIRA",
+                "cpf": "11319376788",
+                "rg": "SP-98.940.553"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "ANA OLIVEIRA",
+          "cpf": "11319376788",
+          "endereco": {
+            "logradouro": "Av. Brasil",
+            "numero": "241",
+            "apartamento": "4A",
+            "cep": "89833-258"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "ANA OLIVEIRA",
+          "movimentacao": {
+            "entradas_mensais": 3384.12,
+            "saidas_mensais": 4350.32
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 417
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_ANA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_ANA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_ANA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 146344.72
+  },
+  {
+    "transaction_id": "tx-0014",
+    "cpf_proponente": "76971087363",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-12T21:13:11",
+    "operador_responsavel": "#USR-4002",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "JOSE SOUZA",
+          "cpf": "76971087363",
+          "rg": "RS-23.424.492",
+          "orgao_emissor": "PCERJ/PR",
+          "data_nascimento": "18/10/1966"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "JOSE SOUZA",
+          "cpf": "76971087363",
+          "valor_liquido": 13873.93,
+          "renda_bruta_calculada": 16949.61
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-132",
+          "descricao_imovel": {
+            "tipo_imovel": "Sobrado",
+            "endereco": "Alameda Santos, 271",
+            "area_privativa": "52 m²",
+            "vagas_garagem": "1",
+            "area_comum": "58 m²",
+            "tamanho_terreno": "854 m²",
+            "area_construida": "319 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "JOSE SOUZA",
+                "cpf": "76971087363",
+                "rg": "RS-23.424.492"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "JOSE SOUZA",
+          "cpf": "76971087363",
+          "endereco": {
+            "logradouro": "Rua da Assembleia",
+            "numero": "610",
+            "apartamento": "19D",
+            "cep": "73657-936"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "JOSE SOUZA",
+          "movimentacao": {
+            "entradas_mensais": 10290.61,
+            "saidas_mensais": 3091.11
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 894
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_JOSE.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_JOSE.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula Imovel_JOSE.pdf",
+        "tipo": "matricula_imovel",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Residencia_JOSE.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_JOSE.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Documento Identidade_JOSE.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 247429.48
+  },
+  {
+    "transaction_id": "tx-0015",
+    "cpf_proponente": "85929215868",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-06-14T21:13:11",
+    "operador_responsavel": "#USR-5512",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "CARLOS FERREIRA",
+          "cpf": "85929215868",
+          "rg": "RS-43.237.800",
+          "orgao_emissor": "SESP/GO",
+          "data_nascimento": "5/4/1967"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "CARLOS FERREIRA",
+          "cpf": "85929215868",
+          "valor_liquido": 4812.81,
+          "renda_bruta_calculada": 2949.36
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-963",
+          "descricao_imovel": {
+            "tipo_imovel": "Apartamento",
+            "endereco": "Rua do Ouvidor, 47",
+            "area_privativa": "283 m²",
+            "vagas_garagem": "2",
+            "area_comum": "56 m²",
+            "tamanho_terreno": "534 m²",
+            "area_construida": "98 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "CARLOS FERREIRA",
+                "cpf": "85929215868",
+                "rg": "RS-43.237.800"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "CARLOS FERREIRA",
+          "cpf": "85929215868",
+          "endereco": {
+            "logradouro": "Praça da Sé",
+            "numero": "340",
+            "apartamento": "18A",
+            "cep": "45038-648"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "CARLOS FERREIRA",
+          "movimentacao": {
+            "entradas_mensais": 3031.55,
+            "saidas_mensais": 3610.37
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 949
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_CARLOS.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_CARLOS.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_CARLOS.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 190634.0
+  },
+  {
+    "transaction_id": "tx-0016",
+    "cpf_proponente": "82558173658",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-07T21:13:11",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "PAULA COSTA",
+          "cpf": "82558173658",
+          "rg": "SP-61.348.950",
+          "orgao_emissor": "SSP/DF/MS",
+          "data_nascimento": "15/1/1963"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "PAULA COSTA",
+          "cpf": "82558173658",
+          "valor_liquido": 12975.97,
+          "renda_bruta_calculada": 4226.52
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-852",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Praça da Sé, 906",
+            "area_privativa": "218 m²",
+            "vagas_garagem": "1",
+            "area_comum": "79 m²",
+            "tamanho_terreno": "909 m²",
+            "area_construida": "53 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "PAULA COSTA",
+                "cpf": "82558173658",
+                "rg": "SP-61.348.950"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "PAULA COSTA",
+          "cpf": "82558173658",
+          "endereco": {
+            "logradouro": "Rua XV de Novembro",
+            "numero": "751",
+            "apartamento": "19A",
+            "cep": "29351-796"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "PAULA COSTA",
+          "movimentacao": {
+            "entradas_mensais": 3526.35,
+            "saidas_mensais": 7769.15
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 519
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_PAULA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_PAULA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_PAULA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Residencia_PAULA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_PAULA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Documento Identidade_PAULA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 179677.44
+  },
+  {
+    "transaction_id": "tx-0017",
+    "cpf_proponente": "56153420831",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-18T21:13:11",
+    "operador_responsavel": "#USR-8050",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "LUCAS RODRIGUES",
+          "cpf": "56153420831",
+          "rg": "DF-29.759.217",
+          "orgao_emissor": "SSP/BA",
+          "data_nascimento": "28/8/1993"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "LUCAS RODRIGUES",
+          "cpf": "56153420831",
+          "valor_liquido": 10971.92,
+          "renda_bruta_calculada": 6343.42
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-348",
+          "descricao_imovel": {
+            "tipo_imovel": "Casa Térrea",
+            "endereco": "Av. Atlântica, 304",
+            "area_privativa": "133 m²",
+            "vagas_garagem": "0",
+            "area_comum": "19 m²",
+            "tamanho_terreno": "229 m²",
+            "area_construida": "280 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "LUCAS RODRIGUES",
+                "cpf": "56153420831",
+                "rg": "DF-29.759.217"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "LUCAS RODRIGUES",
+          "cpf": "56153420831",
+          "endereco": {
+            "logradouro": "Av. Brasil",
+            "numero": "888",
+            "apartamento": "15B",
+            "cep": "70574-338"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "LUCAS RODRIGUES",
+          "movimentacao": {
+            "entradas_mensais": 4209.05,
+            "saidas_mensais": 1729.0
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 581
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_LUCAS.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_LUCAS.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_LUCAS.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 173469.13
+  },
+  {
+    "transaction_id": "tx-0018",
+    "cpf_proponente": "24438784776",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-07T21:13:11",
+    "operador_responsavel": "#USR-8050",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "JULIANA ALMEIDA",
+          "cpf": "24438784776",
+          "rg": "RS-83.454.214",
+          "orgao_emissor": "PCERJ/GO",
+          "data_nascimento": "18/11/1985"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "JULIANA ALMEIDA",
+          "cpf": "24438784776",
+          "valor_liquido": 7939.75,
+          "renda_bruta_calculada": 11302.35
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-272",
+          "descricao_imovel": {
+            "tipo_imovel": "Apartamento",
+            "endereco": "Av. Atlântica, 722",
+            "area_privativa": "274 m²",
+            "vagas_garagem": "0",
+            "area_comum": "82 m²",
+            "tamanho_terreno": "747 m²",
+            "area_construida": "56 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "JULIANA ALMEIDA",
+                "cpf": "24438784776",
+                "rg": "RS-83.454.214"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "JULIANA ALMEIDA",
+          "cpf": "24438784776",
+          "endereco": {
+            "logradouro": "Rua Augusta",
+            "numero": "146",
+            "apartamento": "14B",
+            "cep": "73403-986"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "JULIANA ALMEIDA",
+          "movimentacao": {
+            "entradas_mensais": 6281.21,
+            "saidas_mensais": 7956.3
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 518
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_JULIANA.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_JULIANA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_JULIANA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Residencia_JULIANA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_JULIANA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Documento Identidade_JULIANA.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 201435.66
+  },
+  {
+    "transaction_id": "tx-0019",
+    "cpf_proponente": "97294785496",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-30T21:13:11",
+    "operador_responsavel": "#USR-4002",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "FERNANDO LIMA",
+          "cpf": "97294785496",
+          "rg": "RJ-60.118.654",
+          "orgao_emissor": "SSP/AM",
+          "data_nascimento": "24/9/1992"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "FERNANDO LIMA",
+          "cpf": "97294785496",
+          "valor_liquido": 12092.36,
+          "renda_bruta_calculada": 13775.58
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-242",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua do Comércio, 54",
+            "area_privativa": "60 m²",
+            "vagas_garagem": "1",
+            "area_comum": "33 m²",
+            "tamanho_terreno": "595 m²",
+            "area_construida": "384 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "FERNANDO LIMA",
+                "cpf": "97294785496",
+                "rg": "RJ-60.118.654"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "FERNANDO LIMA",
+          "cpf": "97294785496",
+          "endereco": {
+            "logradouro": "Rua da Consolação",
+            "numero": "120",
+            "apartamento": "20B",
+            "cep": "15972-807"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "FERNANDO LIMA",
+          "movimentacao": {
+            "entradas_mensais": 5691.36,
+            "saidas_mensais": 6958.76
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 194
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_FERNANDO.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_FERNANDO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula Imovel_FERNANDO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Residencia_FERNANDO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_FERNANDO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 44007.04
+  },
+  {
+    "transaction_id": "tx-0020",
+    "cpf_proponente": "14720763917",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-03T21:13:11",
+    "operador_responsavel": "#USR-1120",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "BEATRIZ PEREIRA",
+          "cpf": "14720763917",
+          "rg": "BA-16.894.933",
+          "orgao_emissor": "PCERJ/RS",
+          "data_nascimento": "13/11/1977"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "BEATRIZ PEREIRA",
+          "cpf": "14720763917",
+          "valor_liquido": 5227.2,
+          "renda_bruta_calculada": 13110.26
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-645",
+          "descricao_imovel": {
+            "tipo_imovel": "Galpão Industrial",
+            "endereco": "Rua do Ouvidor, 922",
+            "area_privativa": "105 m²",
+            "vagas_garagem": "3",
+            "area_comum": "26 m²",
+            "tamanho_terreno": "693 m²",
+            "area_construida": "380 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "BEATRIZ PEREIRA",
+                "cpf": "14720763917",
+                "rg": "BA-16.894.933"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "BEATRIZ PEREIRA",
+          "cpf": "14720763917",
+          "endereco": {
+            "logradouro": "Rua do Comércio",
+            "numero": "819",
+            "apartamento": "12D",
+            "cep": "66363-188"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "BEATRIZ PEREIRA",
+          "movimentacao": {
+            "entradas_mensais": 6505.21,
+            "saidas_mensais": 5764.86
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 404
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_BEATRIZ.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_BEATRIZ.pdf",
+        "tipo": "comprovante_renda",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Matricula Imovel_BEATRIZ.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 88956.25
+  },
+  {
+    "transaction_id": "tx-0021",
+    "cpf_proponente": "27543775339",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-29T21:13:11",
+    "operador_responsavel": "#USR-8050",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "ROBERTO GOMES",
+          "cpf": "27543775339",
+          "rg": "SP-41.779.941",
+          "orgao_emissor": "Detran/MG",
+          "data_nascimento": "16/10/1966"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "ROBERTO GOMES",
+          "cpf": "27543775339",
+          "valor_liquido": 2855.12,
+          "renda_bruta_calculada": 11461.33
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-303",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua da Candelária, 738",
+            "area_privativa": "223 m²",
+            "vagas_garagem": "0",
+            "area_comum": "74 m²",
+            "tamanho_terreno": "597 m²",
+            "area_construida": "91 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "ROBERTO GOMES",
+                "cpf": "27543775339",
+                "rg": "SP-41.779.941"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "ROBERTO GOMES",
+          "cpf": "27543775339",
+          "endereco": {
+            "logradouro": "Rua Oscar Freire",
+            "numero": "778",
+            "apartamento": "17C",
+            "cep": "41867-171"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "ROBERTO GOMES",
+          "movimentacao": {
+            "entradas_mensais": 10032.39,
+            "saidas_mensais": 6039.03
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 139
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_ROBERTO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_ROBERTO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_ROBERTO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_ROBERTO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 34980.84
+  },
+  {
+    "transaction_id": "tx-0022",
+    "cpf_proponente": "16593964361",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-05-10T21:13:11",
+    "operador_responsavel": "#USR-2048",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "PATRICIA MARTINS",
+          "cpf": "16593964361",
+          "rg": "SP-48.200.521",
+          "orgao_emissor": "SESP/DF",
+          "data_nascimento": "8/12/1979"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "PATRICIA MARTINS",
+          "cpf": "16593964361",
+          "valor_liquido": 3306.59,
+          "renda_bruta_calculada": 7363.62
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-577",
+          "descricao_imovel": {
+            "tipo_imovel": "Casa Térrea",
+            "endereco": "Travessa da Esperança, 174",
+            "area_privativa": "215 m²",
+            "vagas_garagem": "2",
+            "area_comum": "49 m²",
+            "tamanho_terreno": "542 m²",
+            "area_construida": "192 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "PATRICIA MARTINS",
+                "cpf": "16593964361",
+                "rg": "SP-48.200.521"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "PATRICIA MARTINS",
+          "cpf": "16593964361",
+          "endereco": {
+            "logradouro": "Alameda Santos",
+            "numero": "461",
+            "apartamento": "9A",
+            "cep": "28188-517"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "PATRICIA MARTINS",
+          "movimentacao": {
+            "entradas_mensais": 14055.5,
+            "saidas_mensais": 1695.56
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 366
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_PATRICIA.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_PATRICIA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_PATRICIA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 107990.14
+  },
+  {
+    "transaction_id": "tx-0023",
+    "cpf_proponente": "98087188827",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-06-08T21:13:11",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "ANDRE BARBOSA",
+          "cpf": "98087188827",
+          "rg": "MG-90.342.901",
+          "orgao_emissor": "PCERJ/BA",
+          "data_nascimento": "28/11/1961"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "ANDRE BARBOSA",
+          "cpf": "98087188827",
+          "valor_liquido": 10163.26,
+          "renda_bruta_calculada": 15681.65
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-999",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Rural",
+            "endereco": "Av. Atlântica, 955",
+            "area_privativa": "152 m²",
+            "vagas_garagem": "3",
+            "area_comum": "45 m²",
+            "tamanho_terreno": "456 m²",
+            "area_construida": "266 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "ANDRE BARBOSA",
+                "cpf": "98087188827",
+                "rg": "MG-90.342.901"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "ANDRE BARBOSA",
+          "cpf": "98087188827",
+          "endereco": {
+            "logradouro": "Rua XV de Novembro",
+            "numero": "710",
+            "apartamento": "16C",
+            "cep": "37566-247"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "ANDRE BARBOSA",
+          "movimentacao": {
+            "entradas_mensais": 4421.72,
+            "saidas_mensais": 7109.14
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 622
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_ANDRE.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_ANDRE.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_ANDRE.pdf",
+        "tipo": "matricula_imovel",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Residencia_ANDRE.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_ANDRE.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 167972.1
+  },
+  {
+    "transaction_id": "tx-0024",
+    "cpf_proponente": "39488611974",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-04-30T21:13:11",
+    "operador_responsavel": "#USR-4002",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "CAROLINA ROCHA",
+          "cpf": "39488611974",
+          "rg": "PR-16.596.547",
+          "orgao_emissor": "Detran/MG",
+          "data_nascimento": "23/6/1984"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "CAROLINA ROCHA",
+          "cpf": "39488611974",
+          "valor_liquido": 14804.68,
+          "renda_bruta_calculada": 12438.05
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-376",
+          "descricao_imovel": {
+            "tipo_imovel": "Sobrado",
+            "endereco": "Rua das Flores, 264",
+            "area_privativa": "206 m²",
+            "vagas_garagem": "2",
+            "area_comum": "33 m²",
+            "tamanho_terreno": "182 m²",
+            "area_construida": "126 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "CAROLINA ROCHA",
+                "cpf": "39488611974",
+                "rg": "PR-16.596.547"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "CAROLINA ROCHA",
+          "cpf": "39488611974",
+          "endereco": {
+            "logradouro": "Praça da Sé",
+            "numero": "765",
+            "apartamento": "14C",
+            "cep": "56464-279"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "CAROLINA ROCHA",
+          "movimentacao": {
+            "entradas_mensais": 11858.89,
+            "saidas_mensais": 7612.11
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 203
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_CAROLINA.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_CAROLINA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_CAROLINA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 74636.74
+  },
+  {
+    "transaction_id": "tx-0025",
+    "cpf_proponente": "69336081450",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-05-21T21:13:11",
+    "operador_responsavel": "#USR-5512",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "RICARDO DIAS",
+          "cpf": "69336081450",
+          "rg": "ES-71.972.834",
+          "orgao_emissor": "SSP/DF/PE",
+          "data_nascimento": "18/2/1977"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "RICARDO DIAS",
+          "cpf": "69336081450",
+          "valor_liquido": 5901.03,
+          "renda_bruta_calculada": 8450.78
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-308",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Rua Sete de Setembro, 306",
+            "area_privativa": "168 m²",
+            "vagas_garagem": "4",
+            "area_comum": "87 m²",
+            "tamanho_terreno": "986 m²",
+            "area_construida": "50 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "RICARDO DIAS",
+                "cpf": "69336081450",
+                "rg": "ES-71.972.834"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "RICARDO DIAS",
+          "cpf": "69336081450",
+          "endereco": {
+            "logradouro": "Rua do Ouvidor",
+            "numero": "923",
+            "apartamento": "12C",
+            "cep": "24498-497"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "RICARDO DIAS",
+          "movimentacao": {
+            "entradas_mensais": 9325.22,
+            "saidas_mensais": 4744.39
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 340
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_RICARDO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_RICARDO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_RICARDO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Residencia_RICARDO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_RICARDO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 129675.11
+  },
+  {
+    "transaction_id": "tx-0026",
+    "cpf_proponente": "44480220140",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-04-26T21:13:11",
+    "operador_responsavel": "#USR-7200",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "FERNANDA RIBEIRO",
+          "cpf": "44480220140",
+          "rg": "MG-89.608.282",
+          "orgao_emissor": "SSP/MS",
+          "data_nascimento": "8/11/1972"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "FERNANDA RIBEIRO",
+          "cpf": "44480220140",
+          "valor_liquido": 2474.02,
+          "renda_bruta_calculada": 10666.11
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-728",
+          "descricao_imovel": {
+            "tipo_imovel": "Comercial",
+            "endereco": "Rua Haddock Lobo, 126",
+            "area_privativa": "193 m²",
+            "vagas_garagem": "1",
+            "area_comum": "37 m²",
+            "tamanho_terreno": "730 m²",
+            "area_construida": "136 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "FERNANDA RIBEIRO",
+                "cpf": "44480220140",
+                "rg": "MG-89.608.282"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "FERNANDA RIBEIRO",
+          "cpf": "44480220140",
+          "endereco": {
+            "logradouro": "Rua do Comércio",
+            "numero": "360",
+            "apartamento": "3C",
+            "cep": "52746-957"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "FERNANDA RIBEIRO",
+          "movimentacao": {
+            "entradas_mensais": 4466.53,
+            "saidas_mensais": 7432.79
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 480
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_FERNANDA.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_FERNANDA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_FERNANDA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_FERNANDA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 164830.88
+  },
+  {
+    "transaction_id": "tx-0027",
+    "cpf_proponente": "72851461336",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-20T21:13:11",
+    "operador_responsavel": "#USR-7711",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "GUSTAVO ALVES",
+          "cpf": "72851461336",
+          "rg": "DF-32.614.552",
+          "orgao_emissor": "PCERJ/BA",
+          "data_nascimento": "18/4/1998"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "GUSTAVO ALVES",
+          "cpf": "72851461336",
+          "valor_liquido": 14962.85,
+          "renda_bruta_calculada": 6490.44
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-439",
+          "descricao_imovel": {
+            "tipo_imovel": "Casa Térrea",
+            "endereco": "Rua Sete de Setembro, 976",
+            "area_privativa": "112 m²",
+            "vagas_garagem": "0",
+            "area_comum": "87 m²",
+            "tamanho_terreno": "206 m²",
+            "area_construida": "255 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "GUSTAVO ALVES",
+                "cpf": "72851461336",
+                "rg": "DF-32.614.552"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "GUSTAVO ALVES",
+          "cpf": "72851461336",
+          "endereco": {
+            "logradouro": "Praça Mauá",
+            "numero": "413",
+            "apartamento": "14D",
+            "cep": "59898-170"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "GUSTAVO ALVES",
+          "movimentacao": {
+            "entradas_mensais": 7144.35,
+            "saidas_mensais": 6979.79
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 226
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_GUSTAVO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_GUSTAVO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_GUSTAVO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Residencia_GUSTAVO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_GUSTAVO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Documento Identidade_GUSTAVO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 60645.19
+  },
+  {
+    "transaction_id": "tx-0028",
+    "cpf_proponente": "88312359413",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-09T21:13:11",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "MARINA CARVALHO",
+          "cpf": "88312359413",
+          "rg": "MT-64.423.421",
+          "orgao_emissor": "Detran/PE",
+          "data_nascimento": "1/7/1992"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "MARINA CARVALHO",
+          "cpf": "88312359413",
+          "valor_liquido": 14974.44,
+          "renda_bruta_calculada": 9935.16
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-702",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Av. Rio Branco, 587",
+            "area_privativa": "142 m²",
+            "vagas_garagem": "4",
+            "area_comum": "42 m²",
+            "tamanho_terreno": "776 m²",
+            "area_construida": "242 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "MARINA CARVALHO",
+                "cpf": "88312359413",
+                "rg": "MT-64.423.421"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "MARINA CARVALHO",
+          "cpf": "88312359413",
+          "endereco": {
+            "logradouro": "Rua Augusta",
+            "numero": "957",
+            "apartamento": "3B",
+            "cep": "30522-305"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "MARINA CARVALHO",
+          "movimentacao": {
+            "entradas_mensais": 7757.35,
+            "saidas_mensais": 3623.64
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 165
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_MARINA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_MARINA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_MARINA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_MARINA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_MARINA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Documento Identidade_MARINA.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 43368.87
+  },
+  {
+    "transaction_id": "tx-0029",
+    "cpf_proponente": "90623383987",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-05-22T21:13:11",
+    "operador_responsavel": "#USR-5512",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "EDUARDO PINHEIRO",
+          "cpf": "90623383987",
+          "rg": "SC-58.249.679",
+          "orgao_emissor": "Detran/GO",
+          "data_nascimento": "2/1/1987"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "EDUARDO PINHEIRO",
+          "cpf": "90623383987",
+          "valor_liquido": 8025.75,
+          "renda_bruta_calculada": 14947.59
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-833",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Rua Oscar Freire, 749",
+            "area_privativa": "251 m²",
+            "vagas_garagem": "3",
+            "area_comum": "50 m²",
+            "tamanho_terreno": "655 m²",
+            "area_construida": "190 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "EDUARDO PINHEIRO",
+                "cpf": "90623383987",
+                "rg": "SC-58.249.679"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "EDUARDO PINHEIRO",
+          "cpf": "90623383987",
+          "endereco": {
+            "logradouro": "Praça Mauá",
+            "numero": "499",
+            "apartamento": "1B",
+            "cep": "42145-447"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "EDUARDO PINHEIRO",
+          "movimentacao": {
+            "entradas_mensais": 11864.58,
+            "saidas_mensais": 4238.16
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 647
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_EDUARDO.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_EDUARDO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_EDUARDO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_EDUARDO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 150637.87
+  },
+  {
+    "transaction_id": "tx-0030",
+    "cpf_proponente": "23698384334",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-04-23T21:13:11",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "LETICIA ARAUJO",
+          "cpf": "23698384334",
+          "rg": "RJ-74.512.724",
+          "orgao_emissor": "Detran/PE",
+          "data_nascimento": "24/7/1992"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "LETICIA ARAUJO",
+          "cpf": "23698384334",
+          "valor_liquido": 3348.56,
+          "renda_bruta_calculada": 11284.51
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-373",
+          "descricao_imovel": {
+            "tipo_imovel": "Casa Térrea",
+            "endereco": "Av. Rio Branco, 895",
+            "area_privativa": "226 m²",
+            "vagas_garagem": "3",
+            "area_comum": "89 m²",
+            "tamanho_terreno": "318 m²",
+            "area_construida": "320 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "LETICIA ARAUJO",
+                "cpf": "23698384334",
+                "rg": "RJ-74.512.724"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "LETICIA ARAUJO",
+          "cpf": "23698384334",
+          "endereco": {
+            "logradouro": "Rua da Assembleia",
+            "numero": "563",
+            "apartamento": "3A",
+            "cep": "25568-699"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "LETICIA ARAUJO",
+          "movimentacao": {
+            "entradas_mensais": 11856.23,
+            "saidas_mensais": 1927.61
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 848
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_LETICIA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_LETICIA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_LETICIA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Residencia_LETICIA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_LETICIA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 260855.23
+  },
+  {
+    "transaction_id": "tx-0031",
+    "cpf_proponente": "97238344797",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-04-30T21:13:11",
+    "operador_responsavel": "#USR-7711",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "BRUNO CAMPOS",
+          "cpf": "97238344797",
+          "rg": "MG-83.744.458",
+          "orgao_emissor": "SSP/DF",
+          "data_nascimento": "20/3/1961"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "BRUNO CAMPOS",
+          "cpf": "97238344797",
+          "valor_liquido": 12376.59,
+          "renda_bruta_calculada": 16407.17
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-123",
+          "descricao_imovel": {
+            "tipo_imovel": "Sobrado",
+            "endereco": "Av. Brasil, 502",
+            "area_privativa": "286 m²",
+            "vagas_garagem": "4",
+            "area_comum": "29 m²",
+            "tamanho_terreno": "532 m²",
+            "area_construida": "209 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "BRUNO CAMPOS",
+                "cpf": "97238344797",
+                "rg": "MG-83.744.458"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "BRUNO CAMPOS",
+          "cpf": "97238344797",
+          "endereco": {
+            "logradouro": "Rua das Flores",
+            "numero": "683",
+            "apartamento": "2B",
+            "cep": "31308-259"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "BRUNO CAMPOS",
+          "movimentacao": {
+            "entradas_mensais": 3546.7,
+            "saidas_mensais": 4816.53
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 337
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_BRUNO.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_BRUNO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_BRUNO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Residencia_BRUNO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_BRUNO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Documento Identidade_BRUNO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 82483.29
+  },
+  {
+    "transaction_id": "tx-0032",
+    "cpf_proponente": "55934011155",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-15T21:13:11",
+    "operador_responsavel": "#USR-2048",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "ISABELLA MELO",
+          "cpf": "55934011155",
+          "rg": "CE-48.115.189",
+          "orgao_emissor": "Detran/SP",
+          "data_nascimento": "19/5/1983"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "ISABELLA MELO",
+          "cpf": "55934011155",
+          "valor_liquido": 2118.36,
+          "renda_bruta_calculada": 4344.54
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-550",
+          "descricao_imovel": {
+            "tipo_imovel": "Apartamento",
+            "endereco": "Rua Sete de Setembro, 527",
+            "area_privativa": "49 m²",
+            "vagas_garagem": "3",
+            "area_comum": "76 m²",
+            "tamanho_terreno": "483 m²",
+            "area_construida": "400 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "ISABELLA MELO",
+                "cpf": "55934011155",
+                "rg": "CE-48.115.189"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "ISABELLA MELO",
+          "cpf": "55934011155",
+          "endereco": {
+            "logradouro": "Travessa da Esperança",
+            "numero": "609",
+            "apartamento": "19C",
+            "cep": "81407-311"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "ISABELLA MELO",
+          "movimentacao": {
+            "entradas_mensais": 7166.31,
+            "saidas_mensais": 7727.64
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 394
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_ISABELLA.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_ISABELLA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_ISABELLA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_ISABELLA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_ISABELLA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 148709.83
+  },
+  {
+    "transaction_id": "tx-0033",
+    "cpf_proponente": "98543359868",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-05-06T21:13:11",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "LEANDRO PEIXOTO",
+          "cpf": "98543359868",
+          "rg": "MG-96.521.240",
+          "orgao_emissor": "SSP/PR",
+          "data_nascimento": "12/12/1979"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "LEANDRO PEIXOTO",
+          "cpf": "98543359868",
+          "valor_liquido": 2385.9,
+          "renda_bruta_calculada": 4830.02
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-965",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua Oscar Freire, 988",
+            "area_privativa": "287 m²",
+            "vagas_garagem": "3",
+            "area_comum": "14 m²",
+            "tamanho_terreno": "166 m²",
+            "area_construida": "205 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "LEANDRO PEIXOTO",
+                "cpf": "98543359868",
+                "rg": "MG-96.521.240"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "LEANDRO PEIXOTO",
+          "cpf": "98543359868",
+          "endereco": {
+            "logradouro": "Av. Rio Branco",
+            "numero": "53",
+            "apartamento": "9A",
+            "cep": "24779-185"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "LEANDRO PEIXOTO",
+          "movimentacao": {
+            "entradas_mensais": 11968.15,
+            "saidas_mensais": 2768.14
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 913
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_LEANDRO.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_LEANDRO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula Imovel_LEANDRO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_LEANDRO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_LEANDRO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 364986.32
+  },
+  {
+    "transaction_id": "tx-0034",
+    "cpf_proponente": "23149578772",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-06-09T21:13:11",
+    "operador_responsavel": "#USR-1120",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "GABRIELA CUNHA",
+          "cpf": "23149578772",
+          "rg": "AM-91.717.143",
+          "orgao_emissor": "Detran/DF",
+          "data_nascimento": "3/9/1985"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "GABRIELA CUNHA",
+          "cpf": "23149578772",
+          "valor_liquido": 8152.31,
+          "renda_bruta_calculada": 8216.42
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-714",
+          "descricao_imovel": {
+            "tipo_imovel": "Apartamento",
+            "endereco": "Rua Sete de Setembro, 593",
+            "area_privativa": "263 m²",
+            "vagas_garagem": "1",
+            "area_comum": "39 m²",
+            "tamanho_terreno": "916 m²",
+            "area_construida": "331 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "GABRIELA CUNHA",
+                "cpf": "23149578772",
+                "rg": "AM-91.717.143"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "GABRIELA CUNHA",
+          "cpf": "23149578772",
+          "endereco": {
+            "logradouro": "Rua Oscar Freire",
+            "numero": "38",
+            "apartamento": "8A",
+            "cep": "85580-835"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "GABRIELA CUNHA",
+          "movimentacao": {
+            "entradas_mensais": 2448.9,
+            "saidas_mensais": 5752.1
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 469
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_GABRIELA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_GABRIELA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula Imovel_GABRIELA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Residencia_GABRIELA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_GABRIELA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Documento Identidade_GABRIELA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 120364.17
+  },
+  {
+    "transaction_id": "tx-0035",
+    "cpf_proponente": "53585281745",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-06-10T21:13:11",
+    "operador_responsavel": "#USR-9852",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "FELIPE MOURA",
+          "cpf": "53585281745",
+          "rg": "ES-16.887.688",
+          "orgao_emissor": "SSP/GO",
+          "data_nascimento": "13/3/2000"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "FELIPE MOURA",
+          "cpf": "53585281745",
+          "valor_liquido": 4397.65,
+          "renda_bruta_calculada": 14883.42
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-610",
+          "descricao_imovel": {
+            "tipo_imovel": "Sobrado",
+            "endereco": "Praça Mauá, 151",
+            "area_privativa": "198 m²",
+            "vagas_garagem": "2",
+            "area_comum": "90 m²",
+            "tamanho_terreno": "904 m²",
+            "area_construida": "379 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "FELIPE MOURA",
+                "cpf": "53585281745",
+                "rg": "ES-16.887.688"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "FELIPE MOURA",
+          "cpf": "53585281745",
+          "endereco": {
+            "logradouro": "Av. Brasil",
+            "numero": "602",
+            "apartamento": "12D",
+            "cep": "48179-472"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "FELIPE MOURA",
+          "movimentacao": {
+            "entradas_mensais": 12632.0,
+            "saidas_mensais": 7101.98
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 123
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_FELIPE.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_FELIPE.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula Imovel_FELIPE.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Residencia_FELIPE.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_FELIPE.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 44861.58
+  },
+  {
+    "transaction_id": "tx-0036",
+    "cpf_proponente": "19248777518",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-06-21T21:13:11",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "LARISSA FIGUEIREDO",
+          "cpf": "19248777518",
+          "rg": "BA-77.946.697",
+          "orgao_emissor": "SESP/GO",
+          "data_nascimento": "10/7/2000"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "LARISSA FIGUEIREDO",
+          "cpf": "19248777518",
+          "valor_liquido": 8426.79,
+          "renda_bruta_calculada": 6617.85
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-863",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Rural",
+            "endereco": "Praça Mauá, 205",
+            "area_privativa": "36 m²",
+            "vagas_garagem": "0",
+            "area_comum": "59 m²",
+            "tamanho_terreno": "719 m²",
+            "area_construida": "58 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "LARISSA FIGUEIREDO",
+                "cpf": "19248777518",
+                "rg": "BA-77.946.697"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "LARISSA FIGUEIREDO",
+          "cpf": "19248777518",
+          "endereco": {
+            "logradouro": "Rua da Assembleia",
+            "numero": "454",
+            "apartamento": "6B",
+            "cep": "51179-496"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "LARISSA FIGUEIREDO",
+          "movimentacao": {
+            "entradas_mensais": 2910.65,
+            "saidas_mensais": 4648.49
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 169
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_LARISSA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_LARISSA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_LARISSA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Residencia_LARISSA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 49197.05
+  },
+  {
+    "transaction_id": "tx-0037",
+    "cpf_proponente": "33382226170",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-05-21T21:13:11",
+    "operador_responsavel": "#USR-9852",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "THIAGO NASCIMENTO",
+          "cpf": "33382226170",
+          "rg": "SC-28.144.312",
+          "orgao_emissor": "SSP/DF/SC",
+          "data_nascimento": "8/6/1984"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "THIAGO NASCIMENTO",
+          "cpf": "33382226170",
+          "valor_liquido": 6873.07,
+          "renda_bruta_calculada": 15475.46
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-467",
+          "descricao_imovel": {
+            "tipo_imovel": "Comercial",
+            "endereco": "Rua das Flores, 66",
+            "area_privativa": "186 m²",
+            "vagas_garagem": "4",
+            "area_comum": "96 m²",
+            "tamanho_terreno": "457 m²",
+            "area_construida": "326 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "THIAGO NASCIMENTO",
+                "cpf": "33382226170",
+                "rg": "SC-28.144.312"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "THIAGO NASCIMENTO",
+          "cpf": "33382226170",
+          "endereco": {
+            "logradouro": "Praça Mauá",
+            "numero": "727",
+            "apartamento": "1D",
+            "cep": "24649-498"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "THIAGO NASCIMENTO",
+          "movimentacao": {
+            "entradas_mensais": 9486.39,
+            "saidas_mensais": 7058.74
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 289
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_THIAGO.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_THIAGO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_THIAGO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Residencia_THIAGO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_THIAGO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Documento Identidade_THIAGO.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 83144.84
+  },
+  {
+    "transaction_id": "tx-0038",
+    "cpf_proponente": "68423417070",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-04-29T21:13:11",
+    "operador_responsavel": "#USR-5512",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "CAMILA VIANA",
+          "cpf": "68423417070",
+          "rg": "RS-75.534.817",
+          "orgao_emissor": "Detran/ES",
+          "data_nascimento": "17/6/1974"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "CAMILA VIANA",
+          "cpf": "68423417070",
+          "valor_liquido": 8852.98,
+          "renda_bruta_calculada": 12094.38
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-428",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Av. Ipiranga, 440",
+            "area_privativa": "122 m²",
+            "vagas_garagem": "4",
+            "area_comum": "55 m²",
+            "tamanho_terreno": "545 m²",
+            "area_construida": "207 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "CAMILA VIANA",
+                "cpf": "68423417070",
+                "rg": "RS-75.534.817"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "CAMILA VIANA",
+          "cpf": "68423417070",
+          "endereco": {
+            "logradouro": "Av. Brasil",
+            "numero": "882",
+            "apartamento": "3B",
+            "cep": "27514-529"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "CAMILA VIANA",
+          "movimentacao": {
+            "entradas_mensais": 3338.83,
+            "saidas_mensais": 7413.48
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 371
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_CAMILA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_CAMILA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Matricula Imovel_CAMILA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 91979.79
+  },
+  {
+    "transaction_id": "tx-0039",
+    "cpf_proponente": "99495448146",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-05-30T21:13:11",
+    "operador_responsavel": "#USR-2048",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "RAFAEL BATISTA",
+          "cpf": "99495448146",
+          "rg": "PR-22.803.579",
+          "orgao_emissor": "SSP/MS",
+          "data_nascimento": "7/10/1967"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "RAFAEL BATISTA",
+          "cpf": "99495448146",
+          "valor_liquido": 4643.78,
+          "renda_bruta_calculada": 11153.35
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-769",
+          "descricao_imovel": {
+            "tipo_imovel": "Galpão Industrial",
+            "endereco": "Alameda Santos, 167",
+            "area_privativa": "246 m²",
+            "vagas_garagem": "4",
+            "area_comum": "28 m²",
+            "tamanho_terreno": "497 m²",
+            "area_construida": "152 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "RAFAEL BATISTA",
+                "cpf": "99495448146",
+                "rg": "PR-22.803.579"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "RAFAEL BATISTA",
+          "cpf": "99495448146",
+          "endereco": {
+            "logradouro": "Travessa da Esperança",
+            "numero": "385",
+            "apartamento": "18D",
+            "cep": "11324-987"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "RAFAEL BATISTA",
+          "movimentacao": {
+            "entradas_mensais": 4749.33,
+            "saidas_mensais": 3641.18
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 745
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_RAFAEL.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_RAFAEL.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_RAFAEL.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_RAFAEL.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_RAFAEL.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Documento Identidade_RAFAEL.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 176429.28
+  },
+  {
+    "transaction_id": "tx-0040",
+    "cpf_proponente": "93348199459",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-06-17T21:13:11",
+    "operador_responsavel": "#USR-4002",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "JULIANA CORREIA",
+          "cpf": "93348199459",
+          "rg": "MG-11.664.210",
+          "orgao_emissor": "SESP/MT",
+          "data_nascimento": "16/10/1969"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "JULIANA CORREIA",
+          "cpf": "93348199459",
+          "valor_liquido": 9479.17,
+          "renda_bruta_calculada": 4917.16
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-731",
+          "descricao_imovel": {
+            "tipo_imovel": "Comercial",
+            "endereco": "Rua da Candelária, 392",
+            "area_privativa": "184 m²",
+            "vagas_garagem": "3",
+            "area_comum": "72 m²",
+            "tamanho_terreno": "736 m²",
+            "area_construida": "327 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "JULIANA CORREIA",
+                "cpf": "93348199459",
+                "rg": "MG-11.664.210"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "JULIANA CORREIA",
+          "cpf": "93348199459",
+          "endereco": {
+            "logradouro": "Rua Haddock Lobo",
+            "numero": "212",
+            "apartamento": "15C",
+            "cep": "40860-241"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "JULIANA CORREIA",
+          "movimentacao": {
+            "entradas_mensais": 8981.96,
+            "saidas_mensais": 4171.03
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 366
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_JULIANA.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_JULIANA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_JULIANA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Residencia_JULIANA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_JULIANA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Documento Identidade_JULIANA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 126085.73
+  },
+  {
+    "transaction_id": "tx-0041",
+    "cpf_proponente": "81132616433",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-24T21:13:11",
+    "operador_responsavel": "#USR-1120",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "DIEGO MENDES",
+          "cpf": "81132616433",
+          "rg": "MG-64.264.749",
+          "orgao_emissor": "Detran/CE",
+          "data_nascimento": "13/8/1966"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "DIEGO MENDES",
+          "cpf": "81132616433",
+          "valor_liquido": 2515.04,
+          "renda_bruta_calculada": 8937.4
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-720",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua Augusta, 871",
+            "area_privativa": "41 m²",
+            "vagas_garagem": "3",
+            "area_comum": "32 m²",
+            "tamanho_terreno": "517 m²",
+            "area_construida": "108 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "DIEGO MENDES",
+                "cpf": "81132616433",
+                "rg": "MG-64.264.749"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "DIEGO MENDES",
+          "cpf": "81132616433",
+          "endereco": {
+            "logradouro": "Rua Oscar Freire",
+            "numero": "948",
+            "apartamento": "18B",
+            "cep": "88056-305"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "DIEGO MENDES",
+          "movimentacao": {
+            "entradas_mensais": 14663.64,
+            "saidas_mensais": 6219.43
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 210
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_DIEGO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_DIEGO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Matricula Imovel_DIEGO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Residencia_DIEGO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_DIEGO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 46159.88
+  },
+  {
+    "transaction_id": "tx-0042",
+    "cpf_proponente": "23058496347",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-04T21:13:11",
+    "operador_responsavel": "#USR-6060",
+    "package_summary": {
+      "total_documents_received": 5,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "TAIS FREITAS",
+          "cpf": "23058496347",
+          "rg": "MS-42.642.363",
+          "orgao_emissor": "SSP/DF/PE",
+          "data_nascimento": "26/11/1985"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "TAIS FREITAS",
+          "cpf": "23058496347",
+          "valor_liquido": 13649.19,
+          "renda_bruta_calculada": 10446.3
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-128",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Rural",
+            "endereco": "Rua da Assembleia, 802",
+            "area_privativa": "106 m²",
+            "vagas_garagem": "3",
+            "area_comum": "22 m²",
+            "tamanho_terreno": "573 m²",
+            "area_construida": "50 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "TAIS FREITAS",
+                "cpf": "23058496347",
+                "rg": "MS-42.642.363"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "TAIS FREITAS",
+          "cpf": "23058496347",
+          "endereco": {
+            "logradouro": "Praça Mauá",
+            "numero": "225",
+            "apartamento": "18B",
+            "cep": "32443-339"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "TAIS FREITAS",
+          "movimentacao": {
+            "entradas_mensais": 5201.05,
+            "saidas_mensais": 5464.11
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 231
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_TAIS.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Renda_TAIS.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_TAIS.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_TAIS.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_TAIS.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 70524.3
+  },
+  {
+    "transaction_id": "tx-0043",
+    "cpf_proponente": "79749949828",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-05-30T21:13:11",
+    "operador_responsavel": "#USR-8050",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "LUCAS PINTO",
+          "cpf": "79749949828",
+          "rg": "MG-55.851.518",
+          "orgao_emissor": "SSP/DF/BA",
+          "data_nascimento": "10/2/1979"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "LUCAS PINTO",
+          "cpf": "79749949828",
+          "valor_liquido": 14675.06,
+          "renda_bruta_calculada": 16462.78
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-359",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Praça da Sé, 934",
+            "area_privativa": "158 m²",
+            "vagas_garagem": "2",
+            "area_comum": "18 m²",
+            "tamanho_terreno": "498 m²",
+            "area_construida": "271 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "LUCAS PINTO",
+                "cpf": "79749949828",
+                "rg": "MG-55.851.518"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "LUCAS PINTO",
+          "cpf": "79749949828",
+          "endereco": {
+            "logradouro": "Rua Sete de Setembro",
+            "numero": "633",
+            "apartamento": "16C",
+            "cep": "26529-846"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "LUCAS PINTO",
+          "movimentacao": {
+            "entradas_mensais": 10641.42,
+            "saidas_mensais": 5472.91
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 519
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_LUCAS.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_LUCAS.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_LUCAS.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_LUCAS.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_LUCAS.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Documento Identidade_LUCAS.pdf",
+        "tipo": "documento_identidade",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 114011.8
+  },
+  {
+    "transaction_id": "tx-0044",
+    "cpf_proponente": "44569460544",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-05-14T21:13:11",
+    "operador_responsavel": "#USR-5512",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "RENATA AGUIAR",
+          "cpf": "44569460544",
+          "rg": "SP-29.397.907",
+          "orgao_emissor": "SESP/PR",
+          "data_nascimento": "24/9/1971"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "RENATA AGUIAR",
+          "cpf": "44569460544",
+          "valor_liquido": 13077.55,
+          "renda_bruta_calculada": 6229.7
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-155",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Praça da Sé, 819",
+            "area_privativa": "195 m²",
+            "vagas_garagem": "3",
+            "area_comum": "69 m²",
+            "tamanho_terreno": "535 m²",
+            "area_construida": "225 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "RENATA AGUIAR",
+                "cpf": "44569460544",
+                "rg": "SP-29.397.907"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_titular": "RENATA AGUIAR",
+          "cpf": "44569460544",
+          "endereco": {
+            "logradouro": "Av. Ipiranga",
+            "numero": "473",
+            "apartamento": "10B",
+            "cep": "74376-957"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "RENATA AGUIAR",
+          "movimentacao": {
+            "entradas_mensais": 6893.69,
+            "saidas_mensais": 2267.91
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 360
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_RENATA.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Renda_RENATA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Matricula Imovel_RENATA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 132318.19
+  },
+  {
+    "transaction_id": "tx-0045",
+    "cpf_proponente": "24082790150",
+    "status_esteira": "PROCESSING",
+    "data_criacao": "2026-04-26T21:13:11",
+    "operador_responsavel": "#USR-1120",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome_completo": "GABRIEL CASTRO",
+          "cpf": "24082790150",
+          "rg": "RJ-61.176.788",
+          "orgao_emissor": "Detran/SC",
+          "data_nascimento": "9/10/1986"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "GABRIEL CASTRO",
+          "cpf": "24082790150",
+          "valor_liquido": 4451.66,
+          "renda_bruta_calculada": 7543.41
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-161",
+          "descricao_imovel": {
+            "tipo_imovel": "Terreno em Condomínio",
+            "endereco": "Rua Haddock Lobo, 604",
+            "area_privativa": "108 m²",
+            "vagas_garagem": "4",
+            "area_comum": "64 m²",
+            "tamanho_terreno": "545 m²",
+            "area_construida": "398 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "GABRIEL CASTRO",
+                "cpf": "24082790150",
+                "rg": "RJ-61.176.788"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_titular": "GABRIEL CASTRO",
+          "cpf": "24082790150",
+          "endereco": {
+            "logradouro": "Travessa da Esperança",
+            "numero": "151",
+            "apartamento": "19C",
+            "cep": "50517-903"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "GABRIEL CASTRO",
+          "movimentacao": {
+            "entradas_mensais": 9301.47,
+            "saidas_mensais": 5610.13
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 478
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_GABRIEL.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_GABRIEL.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_GABRIEL.pdf",
+        "tipo": "matricula_imovel",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 125306.6
+  },
+  {
+    "transaction_id": "tx-0046",
+    "cpf_proponente": "89710678829",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-05-15T21:13:11",
+    "operador_responsavel": "#USR-8050",
+    "package_summary": {
+      "total_documents_received": 4,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "MARCELO BRANDAO",
+          "cpf": "89710678829",
+          "rg": "MT-73.829.538",
+          "orgao_emissor": "PCERJ/MG",
+          "data_nascimento": "16/3/1973"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "MARCELO BRANDAO",
+          "cpf": "89710678829",
+          "valor_liquido": 2282.69,
+          "renda_bruta_calculada": 13287.48
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-188",
+          "descricao_imovel": {
+            "tipo_imovel": "Casa Térrea",
+            "endereco": "Rua Sete de Setembro, 791",
+            "area_privativa": "60 m²",
+            "vagas_garagem": "3",
+            "area_comum": "49 m²",
+            "tamanho_terreno": "529 m²",
+            "area_construida": "239 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "MARCELO BRANDAO",
+                "cpf": "89710678829",
+                "rg": "MT-73.829.538"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "MARCELO BRANDAO",
+          "cpf": "89710678829",
+          "endereco": {
+            "logradouro": "Rua da Consolação",
+            "numero": "885",
+            "apartamento": "14D",
+            "cep": "20254-386"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "MARCELO BRANDAO",
+          "movimentacao": {
+            "entradas_mensais": 13872.82,
+            "saidas_mensais": 3395.88
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 368
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_MARCELO.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_MARCELO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_MARCELO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Comprovante Residencia_MARCELO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "PENDENTE"
+      }
+    ],
+    "limite_maximo_carta_credito": 78076.38
+  },
+  {
+    "transaction_id": "tx-0047",
+    "cpf_proponente": "78018928965",
+    "status_esteira": "EXCLUDED",
+    "data_criacao": "2026-06-13T21:13:11",
+    "operador_responsavel": "#USR-5512",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "VANESSA LOBO",
+          "cpf": "78018928965",
+          "rg": "PE-66.469.187",
+          "orgao_emissor": "SESP/BA",
+          "data_nascimento": "11/2/1980"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "VANESSA LOBO",
+          "cpf": "78018928965",
+          "valor_liquido": 8940.7,
+          "renda_bruta_calculada": 3331.03
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-697",
+          "descricao_imovel": {
+            "tipo_imovel": "Casa Térrea",
+            "endereco": "Av. Rio Branco, 344",
+            "area_privativa": "144 m²",
+            "vagas_garagem": "1",
+            "area_comum": "36 m²",
+            "tamanho_terreno": "622 m²",
+            "area_construida": "305 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "VANESSA LOBO",
+                "cpf": "78018928965",
+                "rg": "PE-66.469.187"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "VANESSA LOBO",
+          "cpf": "78018928965",
+          "endereco": {
+            "logradouro": "Av. Ipiranga",
+            "numero": "716",
+            "apartamento": "19B",
+            "cep": "39411-509"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "VANESSA LOBO",
+          "movimentacao": {
+            "entradas_mensais": 14132.11,
+            "saidas_mensais": 5485.39
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 221
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_VANESSA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_VANESSA.pdf",
+        "tipo": "comprovante_renda",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Matricula Imovel_VANESSA.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Residencia_VANESSA.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_VANESSA.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Documento Identidade_VANESSA.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 76977.84
+  },
+  {
+    "transaction_id": "tx-0048",
+    "cpf_proponente": "34560945292",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-04-30T21:13:11",
+    "operador_responsavel": "#USR-2048",
+    "package_summary": {
+      "total_documents_received": 6,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "FABIO DUARTE",
+          "cpf": "34560945292",
+          "rg": "SC-53.684.323",
+          "orgao_emissor": "PCERJ/MT",
+          "data_nascimento": "22/5/1995"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "FABIO DUARTE",
+          "cpf": "34560945292",
+          "valor_liquido": 5593.3,
+          "renda_bruta_calculada": 5940.27
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-488",
+          "descricao_imovel": {
+            "tipo_imovel": "Sobrado",
+            "endereco": "Praça Mauá, 20",
+            "area_privativa": "119 m²",
+            "vagas_garagem": "4",
+            "area_comum": "28 m²",
+            "tamanho_terreno": "207 m²",
+            "area_construida": "349 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "FABIO DUARTE",
+                "cpf": "34560945292",
+                "rg": "SC-53.684.323"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "FABIO DUARTE",
+          "cpf": "34560945292",
+          "endereco": {
+            "logradouro": "Praça Mauá",
+            "numero": "240",
+            "apartamento": "16C",
+            "cep": "42348-823"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "FABIO DUARTE",
+          "movimentacao": {
+            "entradas_mensais": 13020.54,
+            "saidas_mensais": 7518.34
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 426
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_FABIO.pdf",
+        "tipo": "documento_identidade",
+        "status": "PROCESSADO"
+      },
+      {
+        "nome": "Comprovante Renda_FABIO.pdf",
+        "tipo": "comprovante_renda",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Matricula Imovel_FABIO.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Comprovante Residencia_FABIO.pdf",
+        "tipo": "comprovante_residencia",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Fatura Ultimos Tres Meses_FABIO.pdf",
+        "tipo": "fatura_ultimos_tres_meses",
+        "status": "ERRO"
+      },
+      {
+        "nome": "Documento Identidade_FABIO.pdf",
+        "tipo": "documento_identidade",
+        "status": "ERRO"
+      }
+    ],
+    "limite_maximo_carta_credito": 155780.74
+  },
+  {
+    "transaction_id": "tx-0049",
+    "cpf_proponente": "56624477877",
+    "status_esteira": "COMPLETED",
+    "data_criacao": "2026-05-27T21:13:11",
+    "operador_responsavel": "#USR-4002",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "COMPLETED"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_completo": "SIMONE CRUZ",
+          "cpf": "56624477877",
+          "rg": "MG-37.418.241",
+          "orgao_emissor": "SESP/PE",
+          "data_nascimento": "3/2/1991"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome": "SIMONE CRUZ",
+          "cpf": "56624477877",
+          "valor_liquido": 2347.39,
+          "renda_bruta_calculada": 14186.04
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-724",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua Augusta, 828",
+            "area_privativa": "96 m²",
+            "vagas_garagem": "1",
+            "area_comum": "91 m²",
+            "tamanho_terreno": "707 m²",
+            "area_construida": "138 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "SIMONE CRUZ",
+                "cpf": "56624477877",
+                "rg": "MG-37.418.241"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": false,
+            "possui_usufruto": true
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "SIMONE CRUZ",
+          "cpf": "56624477877",
+          "endereco": {
+            "logradouro": "Av. Brasil",
+            "numero": "999",
+            "apartamento": "9C",
+            "cep": "16105-707"
+          },
+          "bate_com_matricula": true
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "SIMONE CRUZ",
+          "movimentacao": {
+            "entradas_mensais": 11518.03,
+            "saidas_mensais": 6610.63
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": false,
+      "score_estimado_interno": 931
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_SIMONE.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_SIMONE.pdf",
+        "tipo": "comprovante_renda",
+        "status": "PENDENTE"
+      },
+      {
+        "nome": "Matricula Imovel_SIMONE.pdf",
+        "tipo": "matricula_imovel",
+        "status": "EM_REPROCESSO"
+      }
+    ],
+    "limite_maximo_carta_credito": 218674.08
+  },
+  {
+    "transaction_id": "tx-0050",
+    "cpf_proponente": "80483693864",
+    "status_esteira": "ERROR",
+    "data_criacao": "2026-05-01T21:13:11",
+    "operador_responsavel": "#USR-2048",
+    "package_summary": {
+      "total_documents_received": 3,
+      "classification_status": "INCOMPLETE"
+    },
+    "documentos_ocr": {
+      "documento_identidade": {
+        "obrigatorio": true,
+        "status_leitura": "FAILED",
+        "dados_extraidos": {
+          "nome_completo": "ALEXANDRE GUIMARAES",
+          "cpf": "80483693864",
+          "rg": "MG-47.177.562",
+          "orgao_emissor": "Detran/RJ",
+          "data_nascimento": "12/10/1977"
+        }
+      },
+      "comprovante_renda": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome": "ALEXANDRE GUIMARAES",
+          "cpf": "80483693864",
+          "valor_liquido": 5970.04,
+          "renda_bruta_calculada": 11817.46
+        }
+      },
+      "matricula_imovel": {
+        "obrigatorio": true,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "numero_matricula": "M-2026-441",
+          "descricao_imovel": {
+            "tipo_imovel": "Residencial Urbano",
+            "endereco": "Rua Sete de Setembro, 933",
+            "area_privativa": "36 m²",
+            "vagas_garagem": "0",
+            "area_comum": "20 m²",
+            "tamanho_terreno": "218 m²",
+            "area_construida": "245 m²"
+          },
+          "ultimo_registro": {
+            "donos_imovel": [
+              {
+                "nome": "ALEXANDRE GUIMARAES",
+                "cpf": "80483693864",
+                "rg": "MG-47.177.562"
+              }
+            ]
+          },
+          "analise_risco": {
+            "possui_financiamento": true,
+            "possui_usufruto": false
+          }
+        }
+      },
+      "comprovante_residencia": {
+        "obrigatorio": false,
+        "status_leitura": "PENDING",
+        "dados_extraidos": {
+          "nome_titular": "ALEXANDRE GUIMARAES",
+          "cpf": "80483693864",
+          "endereco": {
+            "logradouro": "Praça Mauá",
+            "numero": "717",
+            "apartamento": "1D",
+            "cep": "35127-998"
+          },
+          "bate_com_matricula": false
+        }
+      },
+      "fatura_ultimos_tres_meses": {
+        "obrigatorio": false,
+        "status_leitura": "SUCCESS",
+        "dados_extraidos": {
+          "nome": "ALEXANDRE GUIMARAES",
+          "movimentacao": {
+            "entradas_mensais": 3372.11,
+            "saidas_mensais": 6129.39
+          }
+        }
+      }
+    },
+    "motor_regras_pre_analise": {
+      "anomalias_identificadas": true,
+      "score_estimado_interno": 455
+    },
+    "documentos_lote": [
+      {
+        "nome": "Documento Identidade_ALEXANDRE.pdf",
+        "tipo": "documento_identidade",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Comprovante Renda_ALEXANDRE.pdf",
+        "tipo": "comprovante_renda",
+        "status": "EM_REPROCESSO"
+      },
+      {
+        "nome": "Matricula Imovel_ALEXANDRE.pdf",
+        "tipo": "matricula_imovel",
+        "status": "PROCESSADO"
+      }
+    ],
+    "limite_maximo_carta_credito": 96383.67
+  }
+]

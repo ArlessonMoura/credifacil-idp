@@ -1,0 +1,94 @@
+{
+  "transaction_id": "string (uuid-v4)",
+  "cpf_proponente": "string (apenas numeros)",
+  "status_esteira": "PROCESSING | COMPLETED | ERROR | EXCLUDED",
+  "data_criacao": "string (ISO 8601)",
+  "operador_responsavel": "string (ID do usuario)",
+  "package_summary": {
+    "total_documents_received": 0,
+    "classification_status": "COMPLETED | INCOMPLETE"
+  },
+  "limite_maximo_carta_credito": 0.00,
+  "documentos_ocr": {
+    "documento_identidade": {
+      "obrigatorio": true,
+      "status_leitura": "SUCCESS | FAILED",
+      "dados_extraidos": {
+        "nome_completo": "string",
+        "cpf": "string",
+        "rg": "string",
+        "orgao_emissor": "string",
+        "data_nascimento": "string"
+      }
+    },
+    "comprovante_renda": {
+      "obrigatorio": true,
+      "status_leitura": "SUCCESS | FAILED",
+      "dados_extraidos": {
+        "nome": "string",
+        "cpf": "string",
+        "valor_liquido": 0.00,
+        "renda_bruta_calculada": 0.00
+      }
+    },
+    "matricula_imovel": {
+      "obrigatorio": true,
+      "status_leitura": "SUCCESS | FAILED",
+      "dados_extraidos": {
+        "numero_matricula": "string",
+        "descricao_imovel": {
+          "tipo_imovel": "string",
+          "endereco": "string",
+          "area_privativa": "string",
+          "vagas_garagem": "string",
+          "area_comum": "string",
+          "tamanho_terreno": "string",
+          "area_construida": "string"
+        },
+        "ultimo_registro": {
+          "donos_imovel": [
+            {
+              "nome": "string",
+              "cpf": "string",
+              "rg": "string"
+            }
+          ]
+        },
+        "analise_risco": {
+          "possui_financiamento": "boolean (null)",
+          "possui_usufruto": "boolean (null)"
+        }
+      }
+    },
+    "comprovante_residencia": {
+      "obrigatorio": false,
+      "status_leitura": "SUCCESS | FAILED",
+      "dados_extraidos": {
+        "nome_titular": "string",
+        "cpf": "string",
+        "endereco": {
+          "logradouro": "string",
+          "numero": "string",
+          "apartamento": "string",
+          "cep": "string"
+        },
+        "bate_com_matricula": "boolean (null)"
+      }
+    },
+    "fatura_ultimos_tres_meses": {
+      "obrigatorio": false,
+      "status_leitura": "SUCCESS | FAILED",
+      "dados_extraidos": {
+        "nome": "string",
+        "movimentacao": {
+          "entradas_mensais": 0.00,
+          "saidas_mensais": 0.00
+        }
+      }
+    }
+  },
+  "motor_regras_pre_analise": {
+    "anomalias_identificadas": "boolean",
+    "score_estimado_interno": "integer"
+  }
+}
