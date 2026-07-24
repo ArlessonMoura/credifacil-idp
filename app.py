@@ -296,87 +296,129 @@ def tab_criar_proposta():
     
     col_submit, col_clear = st.columns([1, 1])
     
+    # Inicializa flags de upload
+    if "uploading" not in st.session_state:
+        st.session_state.uploading = False
+    if "upload_completed" not in st.session_state:
+        st.session_state.upload_completed = False
+    if "last_cpf" not in st.session_state:
+        st.session_state.last_cpf = None
+    if "last_file_count" not in st.session_state:
+        st.session_state.last_file_count = None
+    
+    # Detecta mudança no CPF ou arquivos (nova pesquisa)
+    if st.session_state.upload_completed:
+        if (cpf_input != st.session_state.last_cpf or 
+            (uploaded_files and len(uploaded_files) != st.session_state.last_file_count)):
+            st.session_state.upload_completed = False
+            st.session_state.last_cpf = cpf_input
+            st.session_state.last_file_count = len(uploaded_files) if uploaded_files else 0
+    
     with col_submit:
-        if st.button("Iniciar Processamento", type="primary", width='stretch'):
+        disabled = st.session_state.uploading or st.session_state.upload_completed
+        if st.button("Iniciar Processamento", type="primary", width='stretch', disabled=disabled):
             if not cpf_input or len(cpf_input) != 11:
                 st.error("Por favor, insira um CPF válido com 11 dígitos.")
             elif not uploaded_files:
                 st.error("Por favor, selecione pelo menos um documento.")
             else:
-                # Compacta todos os arquivos em um único ZIP
-                with st.spinner("Compactando arquivos e gerando Pre-signed URL..."):
-                    # Cria o ZIP em memória
-                    zip_buffer = io.BytesIO()
-                    with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zip_file:
-                        for file in uploaded_files:
-                            zip_file.writestr(file.name, file.read())
-                    zip_buffer.seek(0)
+                # Define flag de upload
+                st.session_state.uploading = True
+                st.rerun()
+    
+    # Processa upload se flag estiver ativa
+    if st.session_state.uploading and cpf_input and uploaded_files:
+        try:
+            # Compacta todos os arquivos em um único ZIP
+            with st.spinner("Compactando arquivos e gerando Pre-signed URL..."):
+                # Cria o ZIP em memória
+                zip_buffer = io.BytesIO()
+                with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zip_file:
+                    for file in uploaded_files:
+                        zip_file.writestr(file.name, file.read())
+                zip_buffer.seek(0)
+                
+                # Nome do arquivo ZIP
+                zip_filename = f"documentos_{cpf_input}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip"
+                
+                # Gera uma única Pre-signed URL para o ZIP
+                result = generate_presigned_url(cpf_input, zip_filename)
+                
+                if result:
+                    transaction_id = result.get("loan_id")
                     
-                    # Nome do arquivo ZIP
-                    zip_filename = f"documentos_{cpf_input}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip"
+                    # Cria a lista de documentos dentro do ZIP
+                    documentos_lote = []
+                    for file in uploaded_files:
+                        documentos_lote.append({
+                            "nome": file.name,
+                            "tipo": "documento_identidade",  # Seria classificado pela IA
+                            "status": "PENDENTE",
+                            "object_key": result["object_key"],  # Mesmo object_key para todos (ZIP)
+                            "container": zip_filename
+                        })
                     
-                    # Gera uma única Pre-signed URL para o ZIP
-                    result = generate_presigned_url(cpf_input, zip_filename)
-                    
-                    if result:
-                        transaction_id = result.get("loan_id")
-                        
-                        # Cria a lista de documentos dentro do ZIP
-                        documentos_lote = []
-                        for file in uploaded_files:
-                            documentos_lote.append({
-                                "nome": file.name,
-                                "tipo": "documento_identidade",  # Seria classificado pela IA
-                                "status": "PENDENTE",
-                                "object_key": result["object_key"],  # Mesmo object_key para todos (ZIP)
-                                "container": zip_filename
-                            })
-                        
-                        upload_urls = [{
-                            "nome": zip_filename,
-                            "upload_url": result["upload_url"],
-                            "object_key": result["object_key"]
-                        }]
-                    else:
-                        st.error("Erro ao gerar URL para o arquivo ZIP")
-                        return
+                    upload_urls = [{
+                        "nome": zip_filename,
+                        "upload_url": result["upload_url"],
+                        "object_key": result["object_key"]
+                    }]
+                else:
+                    st.error("Erro ao gerar URL para o arquivo ZIP")
+                    st.session_state.uploading = False
+                    st.rerun()
+                    return
+            
+            # Exibe as informações do upload
+            st.success(f"Arquivo ZIP '{zip_filename}' gerado com {len(uploaded_files)} documentos!")
+            st.info(f"Transaction ID: {transaction_id}")
+            st.info("O arquivo ZIP será enviado para o S3 via Python")
+            st.info(f"Estrutura no S3: raw/{transaction_id}/{zip_filename}")
+            
+            # Upload do ZIP via Python
+            with st.spinner("Enviando ZIP para o S3..."):
+                response = requests.put(
+                    upload_urls[0]["upload_url"],
+                    data=zip_buffer.getvalue(),
+                    headers={'Content-Type': 'application/zip'},
+                    timeout=60
+                )
                 
-                # Exibe as informações do upload
-                st.success(f"Arquivo ZIP '{zip_filename}' gerado com {len(uploaded_files)} documentos!")
-                st.info(f"Transaction ID: {transaction_id}")
-                st.info("O arquivo ZIP será enviado para o S3 via Python")
-                st.info(f"Estrutura no S3: raw/{transaction_id}/{zip_filename}")
-                
-                # Upload do ZIP via Python
-                with st.spinner("Enviando ZIP para o S3..."):
-                    try:
-                        response = requests.put(
-                            upload_urls[0]["upload_url"],
-                            data=zip_buffer.getvalue(),
-                            headers={'Content-Type': 'application/zip'},
-                            timeout=60
-                        )
-                        
-                        if response.status_code == 200:
-                            st.success("ZIP enviado com sucesso para o S3!")
-                        else:
-                            st.error(f"Erro ao enviar ZIP para o S3. Status: {response.status_code}")
-                    except Exception as e:
-                        st.error(f"Erro no upload: {str(e)}")
-                
-                # Cria a proposta no DynamoDB após gerar as URLs
-                proposal = create_proposal_dynamodb(cpf_input, documentos_lote, operador_id, transaction_id)
-                
-                st.markdown("---")
-                st.subheader("Resumo da Proposta")
-                st.json(proposal)
-                
-                st.info("O pipeline AWS (EventBridge + Bedrock) iniciará o processamento automaticamente e extrairá os arquivos do ZIP.")
+                if response.status_code == 200:
+                    st.success("ZIP enviado com sucesso para o S3!")
+                else:
+                    st.error(f"Erro ao enviar ZIP para o S3. Status: {response.status_code}")
+            
+            # Simula processamento da esteira (Bedrock + Amazon Nova)
+            st.info("O pipeline AWS (EventBridge + Bedrock) iniciará o processamento automaticamente e extrairá os arquivos do ZIP.")
+            
+            with st.spinner("Processando documentos com Bedrock Data Automation e Amazon Nova..."):
+                import time
+                time.sleep(4)  # Simula tempo de processamento da esteira
+            
+            # Cria a proposta no DynamoDB após gerar as URLs
+            proposal = create_proposal_dynamodb(cpf_input, documentos_lote, operador_id, transaction_id)
+            
+            st.markdown("---")
+            st.subheader("Resumo da Proposta")
+            st.json(proposal)
+            
+            # Reseta flag de upload (sem rerun para manter resultados na tela)
+            st.session_state.uploading = False
+            st.session_state.upload_completed = True
+            st.session_state.last_cpf = cpf_input
+            st.session_state.last_file_count = len(uploaded_files)
+            
+        except Exception as e:
+            st.error(f"Erro durante o processamento: {str(e)}")
+            st.session_state.uploading = False
+            st.rerun()
     
     with col_clear:
         if st.button("Limpar", width='stretch'):
             st.session_state.form_key += 1
             st.session_state.upload_urls = None
+            st.session_state.upload_completed = False
             st.rerun()
 
 
